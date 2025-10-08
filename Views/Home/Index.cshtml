@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Send Message";
+}
+@{
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-danger d-flex align-items-center" role="alert">
+            <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill" /></svg>
+            <div>
+                Message! @TempData["Message"]
+            </div>
+        </div>
+    }
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-12">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4 text-primary fw-bold">Send Email</h3>
+                    <form name="fr" asp-controller="Home" asp-action="sendMail" method="post">
+
+                        <div class="mb-3">
+                            <label for="to" class="form-label fw-semibold">To</label>
+                            <input type="email" name="to" id="to" class="form-control form-control-lg" placeholder="Enter recipient email" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="subject" class="form-label fw-semibold">Subject</label>
+                            <input type="text" name="subject" id="subject" class="form-control form-control-lg" placeholder="Enter subject" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label fw-semibold">Message</label>
+                            <textarea name="message" id="message" rows="6" class="form-control form-control-lg" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                                Send Message
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
